@@ -1,0 +1,6 @@
+architecture,params,train_time_s,reward_first100,reward_last100,eval_mean_apples,eval_max_apples,eval_mean_reward,eval_mean_steps
+Simple MLP,243,50.5,-10.03,127.94,18.22,39,159.42,147.1
+Deep MLP,26499,93.1,-2.53,141.30,22.07,51,194.75,182.6
+Dueling MLP,18308,92.9,-4.29,134.37,18.78,38,164.71,150.7
+CNN,415203,779.0,-10.43,1.59,1.32,5,1.31,67.8
+Random play,0,0,,,0.22,,-9.69,

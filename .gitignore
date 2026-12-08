@@ -1,0 +1,14 @@
+*.class
+*.pyc
+.DS_Store
+.env
+.idea/
+.ipynb_checkpoints/
+.venv/
+.vscode/
+Thumbs.db
+__pycache__/
+checkpoints/
+out/
+target/
+venv/

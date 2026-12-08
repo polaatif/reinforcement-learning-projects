@@ -1,0 +1,182 @@
+﻿============================================================
+MOUSE MAZE - INCREMENTAL MEAN (MONTE CARLO)
+============================================================
+
+STEP 1: Creating environment
+States: 25
+Actions: 4
+Start state: 0
+M . . . . 
+. # # T . 
+. . . # . 
+. T . . . 
+. . # . G 
+
+STEP 2-3: Creating agent (Q = 0, N = 0)
+
+============================================================
+STEP 4: TRAINING WITH THE INCREMENTAL MEAN
+============================================================
+
+Training episode 1
+Step 00: state= 0 | action=RIGHT | reward= -1 | next_state= 1 | done=False
+Step 01: state= 1 | action=DOWN  | reward= -1 | next_state= 1 | done=False
+Step 02: state= 1 | action=LEFT  | reward= -1 | next_state= 0 | done=False
+Step 03: state= 0 | action=LEFT  | reward= -1 | next_state= 0 | done=False
+Step 04: state= 0 | action=RIGHT | reward= -1 | next_state= 1 | done=False
+Step 05: state= 1 | action=UP    | reward= -1 | next_state= 1 | done=False
+Step 06: state= 1 | action=RIGHT | reward= -1 | next_state= 2 | done=False
+Step 07: state= 2 | action=DOWN  | reward= -1 | next_state= 2 | done=False
+Step 08: state= 2 | action=DOWN  | reward= -1 | next_state= 2 | done=False
+Step 09: state= 2 | action=UP    | reward= -1 | next_state= 2 | done=False
+Step 10: state= 2 | action=LEFT  | reward= -1 | next_state= 1 | done=False
+Step 11: state= 1 | action=RIGHT | reward= -1 | next_state= 2 | done=False
+Step 12: state= 2 | action=DOWN  | reward= -1 | next_state= 2 | done=False
+Step 13: state= 2 | action=RIGHT | reward= -1 | next_state= 3 | done=False
+Step 14: state= 3 | action=LEFT  | reward= -1 | next_state= 2 | done=False
+Step 15: state= 2 | action=UP    | reward= -1 | next_state= 2 | done=False
+Step 16: state= 2 | action=UP    | reward= -1 | next_state= 2 | done=False
+Step 17: state= 2 | action=LEFT  | reward= -1 | next_state= 1 | done=False
+Step 18: state= 1 | action=RIGHT | reward= -1 | next_state= 2 | done=False
+Step 19: state= 2 | action=LEFT  | reward= -1 | next_state= 1 | done=False
+Step 20: state= 1 | action=DOWN  | reward= -1 | next_state= 1 | done=False
+Step 21: state= 1 | action=UP    | reward= -1 | next_state= 1 | done=False
+Step 22: state= 1 | action=LEFT  | reward= -1 | next_state= 0 | done=False
+Step 23: state= 0 | action=DOWN  | reward= -1 | next_state= 5 | done=False
+Step 24: state= 5 | action=RIGHT | reward= -1 | next_state= 5 | done=False
+Step 25: state= 5 | action=DOWN  | reward= -1 | next_state=10 | done=False
+Step 26: state=10 | action=UP    | reward= -1 | next_state= 5 | done=False
+Step 27: state= 5 | action=DOWN  | reward= -1 | next_state=10 | done=False
+Step 28: state=10 | action=LEFT  | reward= -1 | next_state=10 | done=False
+Step 29: state=10 | action=DOWN  | reward= -1 | next_state=15 | done=False
+Step 30: state=15 | action=UP    | reward= -1 | next_state=10 | done=False
+Step 31: state=10 | action=DOWN  | reward= -1 | next_state=15 | done=False
+Step 32: state=15 | action=RIGHT | reward=-20 | next_state=16 | done=True
+Episode    1/2000 | epsilon=0.998 | steps=33 | reward=-52
+Episode  250/2000 | epsilon=0.606 | steps=28 | reward=-7
+Episode  500/2000 | epsilon=0.368 | steps=10 | reward=11
+Episode  750/2000 | epsilon=0.223 | steps= 8 | reward=13
+Episode 1000/2000 | epsilon=0.135 | steps= 9 | reward=12
+Episode 1250/2000 | epsilon=0.082 | steps= 8 | reward=13
+Episode 1500/2000 | epsilon=0.050 | steps= 8 | reward=13
+Episode 1750/2000 | epsilon=0.050 | steps= 8 | reward=13
+Episode 2000/2000 | epsilon=0.050 | steps=10 | reward=11
+
+Training finished!
+
+STEP 5A: FINAL Q-VALUES
+(walls are skipped, '-' = pair never visited)
+
+State Tile     LEFT     DOWN    RIGHT       UP
+    0    S   -8.355   -8.971   -0.576   -8.829 
+    1    .   -8.266   -7.190    0.890   -8.098 
+    2    .   -7.607   -6.719    2.747   -6.031 
+    3    .   -3.926  -20.000    6.366   -3.393 
+    4    .   -1.133    8.803    2.436    2.263 
+    5    .   -9.994  -12.135   -9.734   -7.894 
+    8    T        -        -        -        - 
+    9    .  -20.000   12.875    2.688    1.273 
+   10    .  -10.867  -15.028  -13.376   -9.985 
+   11    .  -11.159  -20.000   -9.555  -11.626 
+   12    .  -17.123   -5.852   -8.275   -8.770 
+   14    .    9.923   16.182   11.127    3.755 
+   15    .  -15.164  -13.113  -20.000  -13.239 
+   16    T        -        -        -        - 
+   17    .  -20.000   -6.689    7.789    0.260 
+   18    .    2.430    7.095   15.505    9.240 
+   19    .   11.694   20.000   15.307   10.162 
+   20    .  -12.593  -12.409  -14.294  -13.690 
+   21    .  -13.823  -14.913  -12.779  -20.000 
+   23    .   -8.573    5.963   20.000   -2.520 
+   24    G        -        -        -        - 
+
+STEP 5B: LEARNED POLICY
+> > > > v 
+^ # # T v 
+^ > v # v 
+v T > > v 
+v > # > G 
+
+Legend: < LEFT | v DOWN | > RIGHT | ^ UP
+        # wall | T trap | G cheese | ? never visited
+
+STEP 5C: INCREMENTAL MEAN EXAMPLE FROM TRAINING
+Pair (state 0, RIGHT), first three updates:
+
+n=1: Q = 0.0000 + (1/1) * (-10.3434 - (0.0000)) = -10.3434
+n=2: Q = -10.3434 + (1/2) * (-15.9049 - (-10.3434)) = -13.1241
+n=3: Q = -13.1241 + (1/3) * (-11.0942 - (-13.1241)) = -12.4475
+
+Average reward, first 100 episodes: -41.33
+Average reward, last 100 episodes:  12.08
+
+Plot saved to cumulative_reward.png
+
+============================================================
+STEP 7: FINAL GAME (GREEDY POLICY)
+============================================================
+M . . . . 
+. # # T . 
+. . . # . 
+. T . . . 
+. . # . G 
+
+state= 0 | action=RIGHT | next_state= 1 | reward=-1
+S M . . . 
+. # # T . 
+. . . # . 
+. T . . . 
+. . # . G 
+
+state= 1 | action=RIGHT | next_state= 2 | reward=-1
+S . M . . 
+. # # T . 
+. . . # . 
+. T . . . 
+. . # . G 
+
+state= 2 | action=RIGHT | next_state= 3 | reward=-1
+S . . M . 
+. # # T . 
+. . . # . 
+. T . . . 
+. . # . G 
+
+state= 3 | action=RIGHT | next_state= 4 | reward=-1
+S . . . M 
+. # # T . 
+. . . # . 
+. T . . . 
+. . # . G 
+
+state= 4 | action=DOWN  | next_state= 9 | reward=-1
+S . . . . 
+. # # T M 
+. . . # . 
+. T . . . 
+. . # . G 
+
+state= 9 | action=DOWN  | next_state=14 | reward=-1
+S . . . . 
+. # # T . 
+. . . # M 
+. T . . . 
+. . # . G 
+
+state=14 | action=DOWN  | next_state=19 | reward=-1
+S . . . . 
+. # # T . 
+. . . # . 
+. T . . M 
+. . # . G 
+
+state=19 | action=DOWN  | next_state=24 | reward=20
+S . . . . 
+. # # T . 
+. . . # . 
+. T . . . 
+. . # . M 
+
+SUCCESS! The mouse found the cheese.
+Total reward: 13
+Steps: 8

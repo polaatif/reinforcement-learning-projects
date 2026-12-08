@@ -1,0 +1,157 @@
+============================================================
+SNAKE - DQN WITH FOUR NEURAL NETWORK ARCHITECTURES
+============================================================
+
+Board: 10 x 10 | Actions: ['STRAIGHT', 'TURN RIGHT', 'TURN LEFT']
+Feature state (11 values): [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1]
+Grid state shape: (3, 10, 10)
++--------------------+
+|. . . . . . . . . . |
+|. . . . . . . . . . |
+|. . . . . . . . . . |
+|. . . . . . . . . . |
+|. A . . . . . . . . |
+|. . . o o H . . . . |
+|. . . . . . . . . . |
+|. . . . . . . . . . |
+|. . . . . . . . . . |
+|. . . . . . . . . . |
++--------------------+
+
+Architectures:
+  Simple MLP   input=features parameters=243
+  Deep MLP     input=features parameters=26,499
+  Dueling MLP  input=features parameters=18,308
+  CNN          input=grid     parameters=415,203
+
+============================================================
+TRAINING: Simple MLP
+============================================================
+Episode    1/500 | epsilon=0.990 | apples= 0 | reward=  -11.5 | avg apples (last 50)= 0.00
+Episode   50/500 | epsilon=0.605 | apples= 0 | reward=  -16.5 | avg apples (last 50)= 0.28
+Episode  100/500 | epsilon=0.366 | apples= 0 | reward=  -10.6 | avg apples (last 50)= 0.14
+Episode  150/500 | epsilon=0.221 | apples= 1 | reward=   -4.1 | avg apples (last 50)= 0.72
+Episode  200/500 | epsilon=0.134 | apples= 3 | reward=   15.9 | avg apples (last 50)= 1.40
+Episode  250/500 | epsilon=0.081 | apples= 3 | reward=   15.0 | avg apples (last 50)= 2.44
+Episode  300/500 | epsilon=0.049 | apples= 2 | reward=    0.6 | avg apples (last 50)= 4.34
+Episode  350/500 | epsilon=0.030 | apples=12 | reward=  100.4 | avg apples (last 50)= 8.32
+Episode  400/500 | epsilon=0.018 | apples=19 | reward=  162.3 | avg apples (last 50)=12.04
+Episode  450/500 | epsilon=0.011 | apples=26 | reward=  231.1 | avg apples (last 50)=13.44
+Episode  500/500 | epsilon=0.010 | apples=11 | reward=   92.4 | avg apples (last 50)=16.40
+Training time: 50.5 s
+
+============================================================
+TRAINING: Deep MLP
+============================================================
+Episode    1/500 | epsilon=0.990 | apples= 0 | reward=  -11.5 | avg apples (last 50)= 0.00
+Episode   50/500 | epsilon=0.605 | apples= 1 | reward=   -2.2 | avg apples (last 50)= 0.24
+Episode  100/500 | epsilon=0.366 | apples= 3 | reward=   18.0 | avg apples (last 50)= 1.78
+Episode  150/500 | epsilon=0.221 | apples= 4 | reward=   26.9 | avg apples (last 50)= 3.40
+Episode  200/500 | epsilon=0.134 | apples= 5 | reward=   36.7 | avg apples (last 50)= 5.68
+Episode  250/500 | epsilon=0.081 | apples= 6 | reward=   46.0 | avg apples (last 50)= 8.16
+Episode  300/500 | epsilon=0.049 | apples= 9 | reward=   74.3 | avg apples (last 50)=10.02
+Episode  350/500 | epsilon=0.030 | apples=27 | reward=  243.4 | avg apples (last 50)=10.76
+Episode  400/500 | epsilon=0.018 | apples= 7 | reward=   54.4 | avg apples (last 50)=14.94
+Episode  450/500 | epsilon=0.011 | apples= 7 | reward=   56.4 | avg apples (last 50)=15.20
+Episode  500/500 | epsilon=0.010 | apples=18 | reward=  158.8 | avg apples (last 50)=17.34
+Training time: 93.1 s
+
+============================================================
+TRAINING: Dueling MLP
+============================================================
+Episode    1/500 | epsilon=0.990 | apples= 0 | reward=  -11.5 | avg apples (last 50)= 0.00
+Episode   50/500 | epsilon=0.605 | apples= 1 | reward=   -2.6 | avg apples (last 50)= 0.22
+Episode  100/500 | epsilon=0.366 | apples= 2 | reward=    8.6 | avg apples (last 50)= 1.40
+Episode  150/500 | epsilon=0.221 | apples= 6 | reward=   44.3 | avg apples (last 50)= 3.06
+Episode  200/500 | epsilon=0.134 | apples= 5 | reward=   36.1 | avg apples (last 50)= 5.62
+Episode  250/500 | epsilon=0.081 | apples=16 | reward=  139.1 | avg apples (last 50)= 8.18
+Episode  300/500 | epsilon=0.049 | apples= 5 | reward=   37.2 | avg apples (last 50)= 8.76
+Episode  350/500 | epsilon=0.030 | apples= 7 | reward=   54.8 | avg apples (last 50)=12.04
+Episode  400/500 | epsilon=0.018 | apples= 1 | reward=   -0.7 | avg apples (last 50)=15.42
+Episode  450/500 | epsilon=0.011 | apples=24 | reward=  214.0 | avg apples (last 50)=15.04
+Episode  500/500 | epsilon=0.010 | apples=18 | reward=  157.9 | avg apples (last 50)=15.98
+Training time: 92.9 s
+
+============================================================
+TRAINING: CNN
+============================================================
+Episode    1/500 | epsilon=0.990 | apples= 0 | reward=  -11.5 | avg apples (last 50)= 0.00
+Episode   50/500 | epsilon=0.605 | apples= 0 | reward=  -11.1 | avg apples (last 50)= 0.18
+Episode  100/500 | epsilon=0.366 | apples= 0 | reward=  -12.6 | avg apples (last 50)= 0.22
+Episode  150/500 | epsilon=0.221 | apples= 0 | reward=  -10.8 | avg apples (last 50)= 0.30
+Episode  200/500 | epsilon=0.134 | apples= 0 | reward=  -10.0 | avg apples (last 50)= 0.42
+Episode  250/500 | epsilon=0.081 | apples= 1 | reward=   -7.0 | avg apples (last 50)= 0.62
+Episode  300/500 | epsilon=0.049 | apples= 1 | reward=   -7.8 | avg apples (last 50)= 0.88
+Episode  350/500 | epsilon=0.030 | apples= 1 | reward=   -1.0 | avg apples (last 50)= 0.96
+Episode  400/500 | epsilon=0.018 | apples= 1 | reward=   -0.8 | avg apples (last 50)= 1.42
+Episode  450/500 | epsilon=0.011 | apples= 0 | reward=  -10.0 | avg apples (last 50)= 1.48
+Episode  500/500 | epsilon=0.010 | apples= 2 | reward=    6.1 | avg apples (last 50)= 1.56
+Training time: 779.0 s
+
+============================================================
+STEP 5: ONE DQN UPDATE BY HAND (Simple MLP, start state)
+============================================================
+State features: [0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0]
+Q_main(s)      = [9.902999877929688, 6.0960001945495605, 8.368000030517578]
+Chosen action  = STRAIGHT (highest Q)
+Reward r       = -0.1
+Q_target(s')   = [9.71399974822998, 6.00600004196167, 8.12600040435791]
+y = r + gamma * max Q_target(s') = -0.1 + 0.9 * 9.714 = 8.643
+L = 1/2 (y - Q)^2 = 1/2 (8.643 - 9.903)^2 = 0.7938
+
+============================================================
+STEP 6A: PERFORMANCE OF THE DIFFERENT ARCHITECTURES
+============================================================
+
+Architecture   Params  Train(s)  R first100  R last100  Eval apples  Max  Eval R  Steps
+Simple MLP        243      50.5      -10.03     127.94        18.22   39  159.42  147.1
+Deep MLP       26,499      93.1       -2.53     141.30        22.07   51  194.75  182.6
+Dueling MLP    18,308      92.9       -4.29     134.37        18.78   38  164.71  150.7
+CNN           415,203     779.0      -10.43       1.59         1.32    5    1.31   67.8
+Random play         -         -           -          -         0.22    -   -9.69
+
+STEP 6B: Q-VALUES OF EVERY NETWORK FOR THE START STATE
+  Simple MLP   Q=[12.229999542236328, 8.390000343322754, 13.010000228881836] -> TURN LEFT
+  Deep MLP     Q=[9.329999923706055, 7.610000133514404, 15.460000038146973] -> TURN LEFT
+  Dueling MLP  Q=[9.510000228881836, 8.430000305175781, 16.43000030517578] -> TURN LEFT
+  CNN          Q=[7.380000114440918, 3.809999942779541, 9.489999771118164] -> TURN LEFT
+
+Best architecture: Deep MLP
+
+============================================================
+STEP 6C: ONE GREEDY GAME WITH THE DEEP MLP AGENT
+============================================================
+Start:
++--------------------+
+|. . . . . . . . . . |
+|. . . . . . . . . . |
+|. . . . . . . . . . |
+|. . . . . . . . . . |
+|. . . . . . . . A . |
+|. . . o o H . . . . |
+|. . . . . . . . . . |
+|. . . . . . . . . . |
+|. . . . . . . . . . |
+|. . . . . . . . . . |
++--------------------+
+Q=[11.479999542236328, 9.100000381469727, 10.210000038146973] -> STRAIGHT   reward=-0.1
+Q=[11.479999542236328, 9.100000381469727, 10.210000038146973] -> STRAIGHT   reward=-0.1
+Q=[11.479999542236328, 9.100000381469727, 10.210000038146973] -> STRAIGHT   reward=-0.1
+Q=[9.329999923706055, 7.610000133514404, 15.460000038146973] -> TURN LEFT  reward=10
+Q=[11.279999732971191, 9.220000267028809, 10.760000228881836] -> STRAIGHT   reward=-0.1
+Final board:
++--------------------+
+|. . . . . . . . . . |
+|. . . . . . . . . . |
+|. . . . . . . . . . |
+|. . A . . . o o . . |
+|. . . . . . o o . . |
+|. . . . . . o o . . |
+|. . . . . o o o . . |
+|. . . . . o o o . . |
+|. . . . . o H o . . |
+|. . . . . o o o . . |
++--------------------+
+Apples eaten: 15 | moves: 109 | crashed
+
+Plots saved: reward_comparison.png, reward_per_architecture.png, apples_comparison.png, evaluation_bar.png
